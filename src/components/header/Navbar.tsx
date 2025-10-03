@@ -14,19 +14,24 @@ import {
   recommendedProducts,
 } from "../../data/products";
 
+// 🔹 Helper to get name or title safely
+const getProductName = (p: any): string => {
+  return p?.name ?? p?.title ?? "";
+};
+
 const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [wishlistActive, setWishlistActive] = useState(false);
   const [cartActive, setCartActive] = useState(false);
   const [searchInput, setSearchInput] = useState("");
   const [filteredSuggestions, setFilteredSuggestions] = useState<any[]>([]);
-  const [isLoggedIn, setIsLoggedIn] = useState(false); // ✅ login check
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const navigate = useNavigate();
   const suggestionBoxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-    setIsLoggedIn(!!token); // ✅ if token exists => true
+    setIsLoggedIn(!!token);
   }, []);
 
   const allProducts = useMemo(() => {
@@ -69,8 +74,7 @@ const Navbar: React.FC = () => {
       const lowerQuery = query.toLowerCase();
 
       const filtered = allProducts.filter((product) => {
-        const name =
-          product.name?.toLowerCase() || product.title?.toLowerCase() || "";
+        const name = getProductName(product).toLowerCase();
         const category = product.category?.toLowerCase() || "";
         const subcategory = product.subcategory?.toLowerCase() || "";
 
@@ -82,8 +86,8 @@ const Navbar: React.FC = () => {
       });
 
       const sorted = filtered.sort((a, b) => {
-        const aName = a.name?.toLowerCase() || a.title?.toLowerCase() || "";
-        const bName = b.name?.toLowerCase() || b.title?.toLowerCase() || "";
+        const aName = getProductName(a).toLowerCase();
+        const bName = getProductName(b).toLowerCase();
         const aStarts = aName.startsWith(lowerQuery) ? 0 : 1;
         const bStarts = bName.startsWith(lowerQuery) ? 0 : 1;
         return aStarts - bStarts;
@@ -131,7 +135,7 @@ const Navbar: React.FC = () => {
                 className="px-4 py-2 cursor-pointer hover:bg-gray-100"
                 onClick={() => handleSuggestion(product.id)}
               >
-                {product.name || product.title}
+                {getProductName(product)}
               </li>
             ))}
           </ul>
@@ -164,36 +168,35 @@ const Navbar: React.FC = () => {
           {renderSearchInput(false)}
 
           {isLoggedIn ? (
-  <>
-    <button
-      onClick={handleWishlist}
-      className="p-2 bg-white rounded-full shadow-sm hover:bg-gray-100 transition-colors"
-      aria-label="Wishlist"
-    >
-      <Heart
-        size={18}
-        className={
-          wishlistActive ? "fill-red-500 text-red-500" : "text-gray-700"
-        }
-      />
-    </button>
+            <>
+              <button
+                onClick={handleWishlist}
+                className="p-2 bg-white rounded-full shadow-sm hover:bg-gray-100 transition-colors"
+                aria-label="Wishlist"
+              >
+                <Heart
+                  size={18}
+                  className={
+                    wishlistActive ? "fill-red-500 text-red-500" : "text-gray-700"
+                  }
+                />
+              </button>
 
-    <button onClick={handleCart} className="p-2" aria-label="Cart">
-      <ShoppingCart
-        size={24}
-        className={cartActive ? "text-green-500" : "text-gray-700"}
-      />
-    </button>
-  </>
-) : (
-  <button
-    onClick={() => navigate("/register")}
-    className="text-[16px] font-medium text-blue-600 hover:underline"
-  >
-    Sign Up
-  </button>
-)}
-
+              <button onClick={handleCart} className="p-2" aria-label="Cart">
+                <ShoppingCart
+                  size={24}
+                  className={cartActive ? "text-green-500" : "text-gray-700"}
+                />
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={() => navigate("/register")}
+              className="text-[16px] font-medium text-blue-600 hover:underline"
+            >
+              Sign Up
+            </button>
+          )}
         </div>
       </div>
 

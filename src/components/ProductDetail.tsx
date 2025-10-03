@@ -12,14 +12,16 @@ import {
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
 
-  const allProducts = [
+  // 👇 type ko any[] kar diya
+  const allProducts: any[] = [
     ...products,
     ...flashSaleProduct,
     ...bestSellingProduct,
     ...recommendedProducts,
   ];
 
-  const product = allProducts.find((item) => String(item.id) === id);
+  // 👇 product ko bhi any type
+  const product: any = allProducts.find((item) => String(item.id) === id);
 
   if (!product) {
     return <div className="p-6">Product not found.</div>;
@@ -32,7 +34,7 @@ const ProductDetail: React.FC = () => {
       </h1>
       <img
         src={product.image || product.imageUrl}
-        alt={product.name}
+        alt={product.name || product.title}
         className="w-64 h-64 object-cover mb-4"
       />
       <p className="text-lg text-gray-700 mb-2">

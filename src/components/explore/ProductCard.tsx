@@ -168,10 +168,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </span>
         </div>
 
-        {/* ✅ Colors */}
-        {product.colors?.length > 0 && (
+        {/* ✅ Colors (final fix with optional chaining & safe check) */}
+        {Array.isArray(product.colors) && product.colors.length > 0 && (
           <div className="flex gap-2 mt-2">
-            {product.colors?.map((colorOption, index) => (
+            {product.colors.map((colorOption, index) => (
               <button
                 key={index}
                 className={`w-5 h-5 rounded-full border-2 ${
